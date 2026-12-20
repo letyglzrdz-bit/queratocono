@@ -1,0 +1,17 @@
+{
+  "name": "enlace-visual-queratocono",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    {
+      "pattern": "queratocono.enlacevisual.com.mx/*",
+      "zone_name": "enlacevisual.com.mx"
+    }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}
