@@ -30,25 +30,24 @@ const galleryNext = document.querySelector('#gallery-next');
 const galleryPosition = document.querySelector('#gallery-position');
 const galleryDots = document.querySelector('#gallery-dots');
 const galleryControls = document.querySelector('.gallery-controls');
-let activeTreatment = 'cxl';
+const galleryImages = Object.entries(treatments).flatMap(([treatment, data]) => data.images.map((image, imageIndex) => ({ treatment, image, imageIndex })));
 let galleryIndex = 0;
 function renderGallery() {
-  const images = treatments[activeTreatment].images;
-  const image = images[galleryIndex];
+  const { treatment, image } = galleryImages[galleryIndex];
+  const data = treatments[treatment];
+  renderTreatment(treatment);
   const img = document.querySelector('#treatment-image');
   img.src = image.src; img.alt = image.alt; img.width = image.width; img.height = image.height;
   const imageButton = document.querySelector('#treatment-image-button');
   imageButton.dataset.image = image.src; imageButton.dataset.alt = image.alt;
-  imageButton.setAttribute('aria-label', `Ampliar imagen ${galleryIndex + 1} de ${images.length}: ${treatments[activeTreatment].title}`);
-  const multiple = images.length > 1;
-  if(galleryControls) galleryControls.hidden = !multiple;
-  [galleryPrev, galleryNext, galleryPosition, galleryDots].forEach(control => { if(control) control.hidden = !multiple; });
-  if(galleryPrev) { galleryPrev.disabled = !multiple; galleryPrev.setAttribute('aria-label', 'Imagen anterior'); }
-  if(galleryNext) { galleryNext.disabled = !multiple; galleryNext.setAttribute('aria-label', 'Imagen siguiente'); }
-  if(galleryPosition) galleryPosition.textContent = `Imagen ${galleryIndex + 1} de ${images.length}`;
+  imageButton.setAttribute('aria-label', `Ampliar imagen ${galleryIndex + 1} de ${galleryImages.length}: ${data.title}`);
+  [galleryControls, galleryPrev, galleryNext, galleryPosition, galleryDots].forEach(control => { if(control) control.hidden = false; });
+  if(galleryPrev) { galleryPrev.disabled = false; galleryPrev.setAttribute('aria-label', 'Imagen anterior'); }
+  if(galleryNext) { galleryNext.disabled = false; galleryNext.setAttribute('aria-label', 'Imagen siguiente'); }
+  if(galleryPosition) galleryPosition.textContent = `Imagen ${galleryIndex + 1} de ${galleryImages.length} · ${data.title}`;
   if(galleryDots) {
-    if(galleryDots.children.length !== images.length) {
-      galleryDots.replaceChildren(...images.map((_, index) => {
+    if(galleryDots.children.length !== galleryImages.length) {
+      galleryDots.replaceChildren(...galleryImages.map((_, index) => {
         const button = document.createElement('button');
         button.type = 'button'; button.dataset.galleryIndex = String(index);
         return button;
@@ -56,15 +55,15 @@ function renderGallery() {
     }
     [...galleryDots.children].forEach((button, index) => {
       const current = index === galleryIndex;
-      button.setAttribute('aria-label', `Ver imagen ${index + 1} de ${images.length}`);
+      const item = galleryImages[index];
+      button.setAttribute('aria-label', `Ver imagen ${index + 1} de ${galleryImages.length}: ${treatments[item.treatment].title}, imagen ${item.imageIndex + 1}`);
       button.setAttribute('aria-current', current ? 'true' : 'false');
       button.classList.toggle('is-active', current);
     });
   }
 }
 function moveGallery(step) {
-  const total = treatments[activeTreatment].images.length;
-  if(total < 2) return;
+  const total = galleryImages.length;
   galleryIndex = (galleryIndex + step + total) % total;
   renderGallery();
 }
@@ -84,10 +83,9 @@ galleryDots?.addEventListener('keydown', event => {
   event.preventDefault(); moveGallery(event.key === 'ArrowRight' ? 1 : -1);
   galleryDots.children[galleryIndex]?.focus();
 });
-function selectTreatment(tab) {
-  activeTreatment = tab.dataset.treatment;
-  galleryIndex = 0;
-  const data = treatments[tab.dataset.treatment];
+function renderTreatment(treatment) {
+  const tab = tabs.find(button => button.dataset.treatment === treatment);
+  const data = treatments[treatment];
   tabs.forEach(button => { const active = button === tab; button.setAttribute('aria-selected', String(active)); button.tabIndex = active ? 0 : -1; });
   document.querySelector('#treatment-panel').setAttribute('aria-labelledby', tab.id);
   document.querySelector('#treatment-title').textContent = data.title;
@@ -99,6 +97,9 @@ function selectTreatment(tab) {
     p.innerHTML = '<svg aria-hidden="true"><use href="#i-check"/></svg>';
     p.append(document.createTextNode(text)); return p;
   }));
+}
+function selectTreatment(tab) {
+  galleryIndex = galleryImages.findIndex(item => item.treatment === tab.dataset.treatment);
   renderGallery();
 }
 tabs.forEach((tab, index) => {
