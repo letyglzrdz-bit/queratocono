@@ -1,0 +1,55 @@
+const whatsappURL = 'https://api.whatsapp.com/send?phone=5215547125479&text=' + encodeURIComponent('Hola, me gustaría agendar una valoración de queratocono en Enlace Visual.');
+document.querySelectorAll('[data-whatsapp]').forEach(link => { link.href = whatsappURL; link.target = '_blank'; link.rel = 'noopener noreferrer'; });
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+menuButton.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  nav.classList.toggle('is-open', open);
+});
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  nav.classList.remove('is-open'); menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Abrir menú');
+}));
+const treatments = {
+  cxl: { title: 'Crosslinking corneal', goal: 'AYUDAR A FRENAR LA PROGRESIÓN', description: 'Combina riboflavina y luz UVA para aumentar la resistencia de la córnea. Su objetivo principal es estabilizar el queratocono.', points: ['Se considera cuando existe progresión.', 'Requiere estudios para valorar su indicación.', 'El seguimiento permite vigilar la evolución.'], note: 'No garantiza recuperar la visión perdida ni elimina siempre la necesidad de lentes.', image: 'assets/crosslinking.webp', alt: 'Ilustración del crosslinking con riboflavina y luz UVA' },
+  scleral: { title: 'Lentes esclerales', goal: 'MEJORAR LA CALIDAD DE VISIÓN', description: 'Lentes personalizados que mantienen una capa de solución salina sobre la córnea. Crean una superficie óptica regular para compensar sus irregularidades.', points: ['Se adaptan a las características de cada ojo.', 'Mantienen un reservorio salino sobre la córnea.', 'Su adaptación y cuidado requieren seguimiento.'], note: 'Mejoran la visión, pero no sustituyen el tratamiento indicado para frenar la progresión.', image: 'assets/esclerales.webp', alt: 'Corte 3D del lente escleral, el reservorio salino y su apoyo sobre la conjuntiva' },
+  transplant: { title: 'Trasplante de córnea', goal: 'UNA OPCIÓN PARA CASOS SELECCIONADOS', description: 'Puede considerarse en etapas avanzadas, especialmente si hay cicatrices o si otras alternativas no permiten una visión funcional.', points: ['Reemplaza parte o todo el tejido corneal afectado.', 'La técnica depende del estado de la córnea.', 'Requiere controles y recuperación individualizados.'], note: 'No todas las personas con queratocono necesitan un trasplante. La indicación se decide tras una valoración completa.', image: 'assets/trasplante.webp', alt: 'Ilustración de un injerto corneal con suturas periféricas finas' }
+};
+const tabs = [...document.querySelectorAll('[data-treatment]')];
+function selectTreatment(tab) {
+  const data = treatments[tab.dataset.treatment];
+  tabs.forEach(button => { const active = button === tab; button.setAttribute('aria-selected', String(active)); button.tabIndex = active ? 0 : -1; });
+  document.querySelector('#treatment-panel').setAttribute('aria-labelledby', tab.id);
+  document.querySelector('#treatment-title').textContent = data.title;
+  document.querySelector('#treatment-goal').textContent = data.goal;
+  document.querySelector('#treatment-description').textContent = data.description;
+  document.querySelector('#treatment-note').textContent = data.note;
+  document.querySelector('#treatment-points').replaceChildren(...data.points.map(text => {
+    const p = document.createElement('p');
+    p.innerHTML = '<svg aria-hidden="true"><use href="#i-check"/></svg>';
+    p.append(document.createTextNode(text)); return p;
+  }));
+  const img = document.querySelector('#treatment-image'); img.src = data.image; img.alt = data.alt;
+  const imageButton = document.querySelector('#treatment-image-button'); imageButton.dataset.image = data.image; imageButton.dataset.alt = data.alt;
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTreatment(tab));
+  tab.addEventListener('keydown', e => {
+    let next;
+    if(e.key === 'ArrowRight') next = (index + 1) % tabs.length;
+    if(e.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+    if(e.key === 'Home') next = 0;
+    if(e.key === 'End') next = tabs.length - 1;
+    if(next !== undefined) { e.preventDefault(); selectTreatment(tabs[next]); tabs[next].focus(); }
+  });
+});
+const dialog = document.querySelector('#image-dialog');
+const dialogImage = document.querySelector('#dialog-image');
+document.querySelectorAll('[data-image]').forEach(button => button.addEventListener('click', () => {
+  dialogImage.src = button.dataset.image; dialogImage.alt = button.dataset.alt || '';
+  dialog.showModal(); document.body.classList.add('modal-open');
+}));
+document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
+dialog.addEventListener('click', e => { if(e.target === dialog) { const r = dialog.getBoundingClientRect(); if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
