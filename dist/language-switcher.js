@@ -1,0 +1,1 @@
+document.querySelectorAll('.language-switcher a').forEach(link=>{link.addEventListener('click',()=>{const next=new URL(link.href);next.hash=location.hash;const current=new URL(location.href);for(const [key,value] of current.searchParams){if(/^utm_/.test(key)||['gclid','gbraid','wbraid','fbclid','ttclid'].includes(key))next.searchParams.set(key,value);}link.href=next.href;});});

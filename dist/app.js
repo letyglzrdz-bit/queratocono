@@ -123,3 +123,32 @@ document.querySelector('#close-dialog').addEventListener('click', () => dialog.c
 dialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
 dialog.addEventListener('click', e => { if(e.target === dialog) { const r = dialog.getBoundingClientRect(); if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
 selectTreatment(tabs[0]);
+
+// All galleries share a 2.5-second interval and an explicit pause control.
+function autoCarousel(root, controls, advance, label, existingButton=null) {
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const button=existingButton || document.createElement('button');
+  if(!existingButton){button.className='round autoplay-toggle';button.type='button';controls.append(button);}
+  let stopped=motion.matches, timer=null;
+  const rect=root.getBoundingClientRect();
+  let visible=rect.bottom>0 && rect.top<window.innerHeight;
+  root.dataset.interval='2500';
+  function schedule(){
+    clearInterval(timer);timer=null;
+    root.dataset.playing=String(!stopped&&visible&&!document.hidden);
+    button.setAttribute('aria-pressed',String(stopped));
+    button.setAttribute('aria-label',(stopped?'Reproducir ':'Pausar ')+label);
+    button.textContent=stopped?'▷':'Ⅱ';
+    if(!stopped&&visible&&!document.hidden)timer=setInterval(()=>{if(!document.querySelector('dialog[open]'))advance();},2500);
+  }
+  button.addEventListener('click',()=>{stopped=!stopped;schedule();});
+  root.addEventListener('pointerdown',schedule,{passive:true});
+  root.addEventListener('keydown',schedule);
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();});
+  observer.observe(root);
+  document.addEventListener('visibilitychange',schedule);
+  motion.addEventListener('change',event=>{if(event.matches){stopped=true;schedule();}});
+  schedule();
+}
+
+autoCarousel(document.querySelector('#treatment-panel'),galleryControls,()=>moveGallery(1),'tratamientos de queratocono');
