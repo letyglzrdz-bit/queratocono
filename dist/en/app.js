@@ -12,15 +12,15 @@ nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   nav.classList.remove('is-open'); menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', "Open menu");
 }));
 const treatments = {
-  cxl: { title: "Corneal crosslinking", goal: "HELPING SLOW PROGRESSION", description: "It combines riboflavin and UVA light to increase corneal strength. Its main goal is to stabilize keratoconus.", points: ["It is considered when progression is present.", "Tests are needed to assess suitability.", "Follow-up allows us to monitor changes."], note: "It does not guarantee recovery of lost vision or always eliminate the need for glasses or lenses.", images: [
+  cxl: { title: "Corneal crosslinking", goal: "HELPING SLOW PROGRESSION", description: "It combines riboflavin and UVA light to increase corneal strength. Its main goal is to stabilize keratoconus.", points: ["It may be recommended if keratoconus is progressing.", "Tests are needed to assess suitability.", "Follow-up allows us to monitor changes."], note: "It cannot guarantee that lost vision will return or that glasses or contact lenses will no longer be needed.", images: [
     { src: '/assets/crosslinking-procedimiento.webp', alt: "3D illustration of crosslinking with riboflavin, UVA light and an eyelid speculum", width: 1536, height: 1024 },
     { src: '/assets/crosslinking.webp', alt: "Illustration of crosslinking with riboflavin and UVA light", width: 1024, height: 1536 }
   ] },
-  scleral: { title: "Scleral lenses", goal: "IMPROVING VISUAL QUALITY", description: "Custom lenses that hold a layer of saline solution over the cornea. They create a smooth optical surface to compensate for corneal irregularities.", points: ["They are fitted to the characteristics of each eye.", "They maintain a saline reservoir over the cornea.", "Fitting and care require follow-up."], note: "They improve vision but do not replace treatment indicated to slow progression.", images: [
+  scleral: { title: "Scleral lenses", goal: "IMPROVING VISUAL QUALITY", description: "Custom lenses that hold a layer of saline solution over the cornea. They create a smooth optical surface to compensate for corneal irregularities.", points: ["Each lens is fitted to the shape of your eye.", "They maintain a saline reservoir over the cornea.", "Follow-up visits help us check the fit and your eye health."], note: "They improve vision but do not replace treatment prescribed to slow keratoconus progression.", images: [
     { src: '/assets/escleral-ojo.webp', alt: "3D illustration of a scleral lens on the eye", width: 1536, height: 1024 },
     { src: '/assets/esclerales.webp', alt: "3D cross-section of a scleral lens, the saline reservoir and its support on the conjunctiva", width: 1536, height: 1024 }
   ] },
-  transplant: { title: "Corneal transplant", goal: "AN OPTION FOR SELECTED CASES", description: "It may be considered in advanced stages, particularly when scarring is present or other options do not provide functional vision.", points: ["It replaces part or all of the affected corneal tissue.", "The technique depends on the condition of the cornea.", "It requires individualized follow-up and recovery."], note: "Not everyone with keratoconus needs a transplant. The decision is made after a comprehensive assessment.", images: [
+  transplant: { title: "Corneal transplant", goal: "AN OPTION FOR SELECTED CASES", description: "It may be considered in advanced stages, particularly when scarring is present or other options do not provide functional vision.", points: ["It replaces part or all of the affected corneal tissue.", "The technique depends on the condition of the cornea.", "Recovery and follow-up care are tailored to each patient."], note: "Not everyone with keratoconus needs a transplant. We discuss this option with you after a comprehensive eye examination.", images: [
     { src: '/assets/trasplante.webp', alt: "Illustration of a corneal graft with fine peripheral sutures", width: 1536, height: 1024 }
   ] }
 };
@@ -152,3 +152,4 @@ function autoCarousel(root, controls, advance, label, existingButton=null) {
 }
 
 autoCarousel(document.querySelector('#treatment-panel'),galleryControls,()=>moveGallery(1),"keratoconus treatments");
+
