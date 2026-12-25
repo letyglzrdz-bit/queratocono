@@ -1,0 +1,13 @@
+/* Shared compact insurer identities. Preserve each brand's proportions. */
+.ev-insurer-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:10px;list-style:none!important;margin:18px 0!important;padding:0!important;width:100%;max-width:680px}
+.ev-insurer-logo{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;height:52px;margin:0!important;padding:6px!important;background:#fff;border:1px solid #e3ebf2;border-radius:9px;overflow:hidden;box-sizing:border-box}
+.ev-insurer-logo::before,.ev-insurer-logo::after{content:none!important}
+.ev-insurer-logo .ev-insurer-image{display:block;width:100%;height:100%;max-width:115px;max-height:38px;object-fit:contain;object-position:center;border:0;border-radius:0;margin:0;padding:0;box-shadow:none}
+.ev-insurer-logo--axa .ev-insurer-image{width:34px;height:34px}
+.ev-insurer-logo--atlas .ev-insurer-image{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:auto;max-width:none;max-height:none}
+.ev-insurance-section{padding:38px 24px;background:#f3f8fc}
+.ev-insurance-panel{box-sizing:border-box;width:min(1240px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:38px;padding:28px 32px;border:1px solid #dce8f1;border-radius:20px;background:#fff}
+.ev-insurance-copy h2{font-size:25px;line-height:1.25;color:#12384e;margin:0 0 12px}
+.ev-insurance-copy p{font-size:14px;line-height:1.65;color:#566b77;margin:0;max-width:520px}
+.ev-insurance-panel .ev-insurer-logos{margin:0!important}
+@media(max-width:760px){.ev-insurer-logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ev-insurer-logo{height:48px}.ev-insurance-section{padding:28px 18px}.ev-insurance-panel{grid-template-columns:1fr;gap:20px;padding:24px 20px}.ev-insurance-copy h2{font-size:23px}}
