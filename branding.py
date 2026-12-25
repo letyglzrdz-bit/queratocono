@@ -60,7 +60,8 @@ def update_html(content):
                     raise ValueError('Review summary structure was not recognized')
                 return block
             content = re.sub(r'<section\b[^>]*\bid="resenas"[^>]*>.*?</section>', arrange_reviews, content, count=1, flags=re.S)
-    return content
+    from payments import update_payments
+    return update_payments(content)
 
 
 def apply_branding(root=None):

@@ -1,13 +1,28 @@
-/* Shared compact insurer identities. Preserve each brand's proportions. */
-.ev-insurer-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:10px;list-style:none!important;margin:18px 0!important;padding:0!important;width:100%;max-width:680px}
+/* Approved shared payment / insurance layout. Brand artwork keeps its proportions. */
+.ev-finance-section{background:#eef8fc}
+.ev-finance-section .ev-finance-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch;gap:24px}
+.ev-finance-grid>article.ev-finance-card{display:block;min-width:0;box-sizing:border-box;background:#fff;border:1px solid #e0eaef;border-radius:22px;padding:30px;box-shadow:none}
+.ev-finance-grid .ev-finance-heading{display:flex;align-items:center;justify-content:flex-start;gap:13px;margin:0 0 23px;padding:0;min-height:30px;color:#123b44;font-size:24px;line-height:1.3;letter-spacing:-.025em;font-weight:700}
+.ev-finance-grid .ev-finance-heading>span{min-width:0}
+.ev-finance-grid .ev-finance-heading>.ev-finance-icon{display:block;flex:0 0 28px;width:28px;height:28px;margin:0;padding:0;stroke:#2074b4;fill:none;vertical-align:middle}
+.ev-finance-grid>.ev-finance-card>p{margin:0 0 12px;font-size:17px;line-height:1.65;color:#24464f}
+.ev-finance-grid>.ev-finance-card>p:last-child{margin-bottom:0}
+.ev-finance-grid>.ev-finance-card>.payment-detail{font-size:14px;color:#607681}
+.ev-finance-section .ev-insurer-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;align-items:center;gap:8px;list-style:none!important;margin:0 0 20px!important;padding:0!important;width:100%;max-width:none}
 .ev-insurer-logo{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;height:52px;margin:0!important;padding:6px!important;background:#fff;border:1px solid #e3ebf2;border-radius:9px;overflow:hidden;box-sizing:border-box}
-.ev-insurer-logo::before,.ev-insurer-logo::after{content:none!important}
+.ev-insurer-logo::before,.ev-insurer-logo::after,.ev-insurer-more::before,.ev-insurer-more::after,.ev-payment-logo::before,.ev-payment-logo::after{content:none!important}
 .ev-insurer-logo .ev-insurer-image{display:block;width:100%;height:100%;max-width:115px;max-height:38px;object-fit:contain;object-position:center;border:0;border-radius:0;margin:0;padding:0;box-shadow:none}
-.ev-insurer-logo--axa .ev-insurer-image{width:34px;height:34px}
-.ev-insurer-logo--atlas .ev-insurer-image{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:auto;max-width:none;max-height:none}
-.ev-insurance-section{padding:38px 24px;background:#f3f8fc}
-.ev-insurance-panel{box-sizing:border-box;width:min(1240px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:38px;padding:28px 32px;border:1px solid #dce8f1;border-radius:20px;background:#fff}
-.ev-insurance-copy h2{font-size:25px;line-height:1.25;color:#12384e;margin:0 0 12px}
-.ev-insurance-copy p{font-size:14px;line-height:1.65;color:#566b77;margin:0;max-width:520px}
-.ev-insurance-panel .ev-insurer-logos{margin:0!important}
-@media(max-width:760px){.ev-insurer-logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ev-insurer-logo{height:48px}.ev-insurance-section{padding:28px 18px}.ev-insurance-panel{grid-template-columns:1fr;gap:20px;padding:24px 20px}.ev-insurance-copy h2{font-size:23px}}
+.ev-insurer-logo--axa .ev-insurer-image{width:32px;height:32px}
+.ev-insurer-logo--atlas .ev-insurer-image,.ev-insurer-logo--gnp .ev-insurer-image{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:auto;max-width:none;max-height:none}
+.ev-finance-section .ev-insurer-more{display:block;list-style:none;margin:0!important;padding:0 0 0 3px!important;color:#246b9d;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap}
+.ev-finance-section .ev-payment-logos{display:flex;align-items:center;gap:12px;list-style:none!important;margin:22px 0 0!important;padding:0!important;flex-wrap:wrap}
+.ev-payment-logo{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:102px;height:58px;border:1px solid #e3ebf2;border-radius:9px;background:#fff;margin:0!important;padding:9px 14px!important}
+.ev-payment-logo img{display:block;width:100%;height:100%;max-width:75px;max-height:38px;object-fit:contain;border:0;border-radius:0;box-shadow:none;margin:0;padding:0}
+.ev-payment-logo--visa img{max-width:65px;max-height:27px}
+.ev-payment-logo--amex img{width:38px;height:38px}
+.ev-finance-grid>article.ev-finance-detail{grid-column:1/-1;background:#ffffff80;border:1px solid #e0eaef;border-radius:18px;padding:24px 30px}
+.ev-insurance-section{padding:65px 24px}
+.ev-finance-wrap{width:min(1240px,100%);margin:0 auto}
+.ev-finance-wrap>h2{margin:0 0 32px;color:#123b44;font-size:clamp(30px,4vw,44px);line-height:1.15}
+@media(max-width:1050px){.ev-finance-section .ev-finance-grid{grid-template-columns:minmax(0,1fr)}.ev-finance-grid>article.ev-finance-card{padding:28px}.ev-finance-section .ev-insurer-logos{max-width:680px}.ev-finance-grid .ev-finance-heading{margin-bottom:20px}}
+@media(max-width:540px){.ev-insurance-section{padding:40px 18px}.ev-finance-grid>article.ev-finance-card{padding:22px 18px;border-radius:18px}.ev-finance-grid .ev-finance-heading{font-size:21px;gap:10px}.ev-finance-grid .ev-finance-heading>.ev-finance-icon{width:25px;height:25px;flex-basis:25px}.ev-finance-grid>.ev-finance-card>p{font-size:16px}.ev-finance-section .ev-insurer-logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ev-insurer-logo{height:49px}.ev-finance-section .ev-insurer-more{padding:0!important;text-align:center}.ev-finance-section .ev-payment-logos{gap:9px}.ev-payment-logo{width:calc((100% - 18px)/3);max-width:102px;height:56px;padding:9px 12px!important}}
