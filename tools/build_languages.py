@@ -125,3 +125,9 @@ for repo,host in HOSTS.items():
     if not (dist/'robots.txt').exists():
         (dist/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {url}sitemap.xml\n')
 print('Spanish and English landing pages built.')
+
+# Apply the approved bilingual FAQ and footer after language generation.
+import sys
+sys.path.insert(0, str(ROOT))
+from seo_faq import apply_seo_faq
+apply_seo_faq(ROOT / "dist")
